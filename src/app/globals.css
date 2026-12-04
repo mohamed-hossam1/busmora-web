@@ -1,0 +1,231 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *, .stage *));
+
+@theme inline {
+  --font-sans: var(--font-active);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* BusMora Design System 3.0 Brand Primitives */
+  --color-cosmic-deep: var(--cosmic-deep);
+  --color-cosmic-canvas: var(--cosmic-canvas);
+  --color-cosmic-card: var(--cosmic-card);
+  --color-cosmic-raised: var(--cosmic-raised);
+  --color-cosmic-active: var(--cosmic-active);
+  --color-lavender-canvas: var(--lavender-canvas);
+  --color-lavender-alt: var(--lavender-alt);
+  --color-lavender-tint: var(--lavender-tint);
+  --color-purple-electric: var(--purple-electric);
+  --color-purple-accent: var(--purple-accent);
+  --color-purple-hover: var(--purple-hover);
+  --color-purple-focus: var(--purple-focus);
+  --color-purple-glow: var(--purple-glow);
+  --color-cyan-electric: var(--cyan-electric);
+  --color-pink-electric: var(--pink-electric);
+  --color-gold-electric: var(--gold-electric);
+  --color-slate-structure: var(--slate-structure);
+  --color-stage-muted: var(--stage-muted);
+  --color-stage-subtle: var(--stage-subtle);
+
+  --radius-sm: calc(var(--radius) * 0.55);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.8);
+  --radius-canvas: 47.7px;
+  --ease-expressive: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  --font-active: var(--font-plex-arabic), var(--font-inter), system-ui, sans-serif;
+  --background: #edf0fe;
+  --foreground: #171926;
+  --card: #ffffff;
+  --card-foreground: #171926;
+  --popover: #ffffff;
+  --popover-foreground: #171926;
+  --primary: #6437fc;
+  --primary-foreground: #ffffff;
+  --secondary: #e3e7fb;
+  --secondary-foreground: #25283a;
+  --muted: #e6e9f8;
+  --muted-foreground: #42516b;
+  --accent: #dce6ff;
+  --accent-foreground: #263450;
+  --destructive: #c81e4b;
+  --destructive-foreground: #ffffff;
+  --border: #7d88a5;
+  --input: #6e7b9a;
+  --ring: #6437fc;
+  --radius: 0.875rem;
+
+  --sidebar: #121520;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #6437fc;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #212936;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgb(255 255 255 / 14%);
+  --sidebar-ring: #8f70ff;
+
+  /* Brand Primitive Values */
+  --cosmic-deep: #080911;
+  --cosmic-canvas: #171926;
+  --cosmic-card: #121520;
+  --cosmic-raised: #1b1d30;
+  --cosmic-active: #212936;
+  --lavender-canvas: #edf0fe;
+  --lavender-alt: #edf0fd;
+  --lavender-tint: #eaeeff;
+  --purple-electric: #6437fc;
+  --purple-accent: #6742d1;
+  --purple-hover: #5229db;
+  --purple-focus: #8f70ff;
+  --purple-glow: rgba(100, 55, 252, 0.35);
+  --cyan-electric: #00b1ff;
+  --pink-electric: #ff3067;
+  --gold-electric: #e5b869;
+  --slate-structure: #42516b;
+  --stage-muted: #bdc5e6;
+  --stage-subtle: #a6afd5;
+}
+
+html[dir="ltr"] {
+  --font-active: var(--font-inter), var(--font-plex-arabic), system-ui, sans-serif;
+}
+
+.dark,
+.stage {
+  --background: #080911;
+  --foreground: #ffffff;
+  --card: #121520;
+  --card-foreground: #ffffff;
+  --popover: #1b1d30;
+  --popover-foreground: #ffffff;
+  --primary: #6437fc;
+  --primary-foreground: #ffffff;
+  --secondary: #212936;
+  --secondary-foreground: #ffffff;
+  --muted: #1b1d30;
+  --muted-foreground: #bdc5e6;
+  --accent: #212936;
+  --accent-foreground: #ffffff;
+  --destructive: #ff3067;
+  --destructive-foreground: #080911;
+  --border: rgb(255 255 255 / 16%);
+  --input: rgb(255 255 255 / 24%);
+  --ring: #8f70ff;
+  --sidebar: #080911;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #6437fc;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #212936;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgb(255 255 255 / 14%);
+  --sidebar-ring: #8f70ff;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    max-width: 100%;
+    overflow-x: clip;
+    scroll-behavior: smooth;
+    scroll-padding-top: 7rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    min-height: 100dvh;
+    max-width: 100%;
+    overflow-x: clip;
+    font-family: var(--font-active);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html[dir="rtl"] body {
+    line-height: 1.65;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 4px;
+  }
+
+  ::selection {
+    background: #6437fc;
+    color: #ffffff;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cosmic-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--cosmic-active);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+}

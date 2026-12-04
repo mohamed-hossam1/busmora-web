@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BusMora Web
 
-## Getting Started
-
-First, run the development server:
+Next.js App Router frontend with TypeScript, React, Tailwind CSS and `next-intl`.
+Use the Bun version pinned in `package.json`.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+bun install --frozen-lockfile
+bun run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [localhost:3000](http://localhost:3000). Unprefixed visits redirect deterministically
+to Arabic (`/ar`); English is available at `/en`. Both public pages are prerendered.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Read the canonical [project rules](../busmora-docs/AGENTS.md) before making changes.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Structure
 
-## Learn More
+- `src/app`: route and layout composition, robots and sitemap.
+- `src/features/marketing`: landing-page sections, illustrations and presentation data.
+  Consumers import only its public `index.ts`.
+- `src/shared/ui`: reusable section header and scroll utilities. Install new shadcn
+  primitives through the CLI using `components.json` when there is a real consumer.
+- `src/shared/i18n`: Arabic/English messages, routing and locale-aware navigation.
+- `src/shared/routes`: the central `ROUTES` registry, including planned application routes.
+- `src/shared/seo`: localized metadata and sitemap helpers.
 
-To learn more about Next.js, take a look at the following resources:
+Marketing styles live alongside the feature; global styles retain shared tokens and base rules.
+Scroll reveals enhance server content only after hydration, so content stays visible without JavaScript.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Verification
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+bun run lint
+bun run typecheck
+bun run build
+```
 
-## Deploy on Vercel
+There is currently no automated test runner configured. Check affected interactions
+and layouts in Arabic/English at narrow and wide viewports.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deployment
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Set `NEXT_PUBLIC_SITE_URL` to the actual deployment origin before building production.
+Localized canonical URLs and reciprocal Arabic/English alternates use this origin;
+without it, absolute SEO URLs are omitted and the sitemap is empty.
+Do not set a guessed production domain. Fonts are loaded through `next/font`
+(Inter and IBM Plex Sans Arabic); builds need access to Google's font service.
