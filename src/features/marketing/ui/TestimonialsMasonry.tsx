@@ -4,9 +4,7 @@ import { MARKETING_ASSETS } from "../model/assets";
 import { ROUTES } from "@/shared/routes";
 import {
   CENTER_REVIEWS,
-  G2_LOGO,
   LEFT_REVIEWS,
-  LINKEDIN_LOGO,
   RIGHT_REVIEWS,
   type Review,
 } from "../model/testimonials";
@@ -19,15 +17,14 @@ type CardProps = {
 
 function ReviewCard({ review, className = "", align }: CardProps) {
   const t = useTranslations("Marketing");
-  const logo = review.source === "linkedin" ? LINKEDIN_LOGO : G2_LOGO;
 
   return (
     <article
       className={`scroll-reveal relative w-full shrink-0 overflow-hidden rounded-[24.8438px] border border-[rgba(66,81,107,0.4)] testimonial-card-bg ${
         align === "left"
-          ? "ltr:xl:mr-auto rtl:xl:ml-auto"
+          ? "xl:me-auto"
           : align === "right"
-            ? "ltr:xl:ml-auto rtl:xl:mr-auto"
+            ? "xl:ms-auto"
             : ""
       } ${className}`}
     >
@@ -48,12 +45,6 @@ function ReviewCard({ review, className = "", align }: CardProps) {
             </div>
           </div>
         </div>
-        <img
-          src={logo}
-          alt={review.source === "linkedin" ? "Linkedin Logo" : "G2 Logo"}
-          loading="lazy"
-          className="h-[50.9px] w-auto shrink-0"
-        />
       </div>
 
       <div className="px-[19.08px] pb-[31.8px] ps-[31.8px] pt-[23.85px]">
@@ -73,10 +64,10 @@ export default function TestimonialsMasonry() {
   const t = useTranslations("Marketing");
 
   return (
-    <section className="marketing-testimonials relative w-full overflow-hidden bg-transparent text-white">
+    <section aria-labelledby="use-cases-title" className="marketing-testimonials relative w-full overflow-clip bg-transparent text-white">
       <div className="mx-auto w-full px-6 md:px-12 xl:px-[200.737px]">
         <div className="text-center">
-          <h2 className="text-balance text-[42px] font-medium leading-[1.1] tracking-[-0.01em] sm:text-[56px] md:text-[64px] xl:text-[79.5px] xl:leading-[87.45px]">
+          <h2 id="use-cases-title" className="[text-wrap:balance] text-[42px] font-medium leading-[1.1] tracking-[-0.01em] sm:text-[56px] md:text-[64px] xl:text-[79.5px] xl:leading-[87.45px]">
             {t("TestimonialsMasonry.yourWorkRealQuestions")}
           </h2>
           <p className="mx-auto mt-[23.85px] max-w-[784.3px] text-[18px] leading-[1.5] text-[#bdc5e6] xl:text-[21.8625px] xl:leading-[32.7938px]">
@@ -96,10 +87,10 @@ export default function TestimonialsMasonry() {
         <div className="h-[31.8px]" />
       </div>
 
-      <div className="relative z-10 mt-12 flex flex-col gap-[29.8125px] px-6 md:px-12 xl:-mt-[174.9px] xl:flex-row xl:items-stretch xl:justify-between xl:gap-0 xl:px-[49.6875px]">
+      <div className="testimonial-masonry-layout relative z-10 mt-12 flex flex-col gap-[29.8125px] px-6 md:px-12 xl:-mt-[174.9px] xl:flex-row xl:items-stretch xl:justify-between xl:gap-0 xl:px-[49.6875px]">
         <div
           data-testimonials-column="left"
-          className="testimonial-column-left flex w-full flex-col gap-[29.8125px] xl:w-[397.5px] ltr:xl:items-end rtl:xl:items-start"
+          className="testimonial-column-left flex w-full flex-col gap-[29.8125px] xl:w-[397.5px] xl:items-end"
         >
           {LEFT_REVIEWS.map((review, idx) => (
             <ReviewCard
@@ -111,7 +102,7 @@ export default function TestimonialsMasonry() {
           ))}
         </div>
 
-        <div className="grid w-full grid-cols-1 gap-x-[29.8125px] gap-y-[34.98px] sm:grid-cols-2 xl:w-[954px] xl:grid-cols-6 xl:content-center xl:pt-[63.6px]">
+        <div data-testimonials-column="center" className="grid w-full grid-cols-1 gap-x-[29.8125px] gap-y-[34.98px] sm:grid-cols-2 xl:w-[954px] xl:grid-cols-6 xl:content-center xl:pt-[63.6px]">
           <ReviewCard
             review={CENTER_REVIEWS[0]}
             className="sm:col-span-1 xl:col-span-2 xl:w-[298.1px] xl:self-end"
@@ -136,7 +127,7 @@ export default function TestimonialsMasonry() {
 
         <div
           data-testimonials-column="right"
-          className="testimonial-column-right flex w-full flex-col gap-[29.8125px] xl:w-[397.5px] ltr:xl:items-start rtl:xl:items-end"
+          className="testimonial-column-right flex w-full flex-col gap-[29.8125px] xl:w-[397.5px] xl:items-start"
         >
           {RIGHT_REVIEWS.map((review, idx) => (
             <ReviewCard

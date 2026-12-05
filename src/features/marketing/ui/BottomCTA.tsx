@@ -1,4 +1,5 @@
-"use client";
+'use client'
+
 
 import { useTranslations } from "next-intl";
 import { useRef } from "react";
@@ -54,7 +55,7 @@ export default function BottomCTA() {
         className="bottom-cta-panel-bg relative z-10 mx-auto min-h-[620px] sm:min-h-[760px] max-w-[1500px] overflow-hidden rounded-[38px] border border-stage-muted/20 px-4 pb-[280px] pt-12 sm:px-5 sm:pb-[360px] sm:pt-20 shadow-[0_40px_100px_rgba(0,0,0,.45)] sm:rounded-[50px]"
       >
         <div className="relative z-20 mx-auto max-w-4xl">
-          <h2 className="text-balance text-[clamp(2rem,1rem+3.7vw,5.1rem)] font-normal leading-[1.02] tracking-[-.045em] text-white">{t("BottomCTA.giveYourMarketing")}<br />{t("BottomCTA.aClearNextStep")}</h2>
+          <h2 className="[text-wrap:balance] text-[clamp(2rem,1rem+3.7vw,5.1rem)] font-normal leading-[1.02] tracking-[-.045em] text-white">{t("BottomCTA.giveYourMarketing")}<br />{t("BottomCTA.aClearNextStep")}</h2>
           <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-stage-muted sm:text-base">{t("BottomCTA.meetTheIdeaBehindBusmoraBusinessContextUsefulDirection")}</p>
           <MarketingCta
             href={ROUTES.MARKETING.PROCESS}

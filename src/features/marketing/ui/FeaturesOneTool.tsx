@@ -97,8 +97,8 @@ export default function FeaturesOneTool() {
         <div className="grid grid-cols-1 gap-x-7 gap-y-12 md:grid-cols-2 xl:grid-cols-4">
           {/* Card 1: Plan */}
           <MarketingCard className="justify-between pt-6 pb-0 pl-5 pr-2.5 md:col-span-2 xl:col-span-2 xl:min-h-[363px]">
-            <div className="flex w-full flex-col items-start justify-between @min-[500px]:flex-row">
-              <div className="w-full shrink-0 pb-8 @min-[500px]:w-[50%]">
+            <div className="flex w-full flex-col items-start justify-between min-[500px]:flex-row">
+              <div className="w-full shrink-0 pb-8 min-[500px]:w-[50%]">
                 <div className="space-y-[7px]">
                   {steps.map((item, idx) => (
                     <div
@@ -139,13 +139,13 @@ export default function FeaturesOneTool() {
                 </MarketingCardHeader>
               </div>
 
-              <div className="flex w-full flex-1 justify-center @min-[500px]:w-auto @min-[500px]:justify-end">
+              <div className="flex w-full flex-1 justify-center min-[500px]:w-auto min-[500px]:justify-end">
                 <img
                   src={MARKETING_ASSETS.featurePhone}
                   alt=""
                   width={261}
                   height={386}
-                  className="w-[238.5px] max-w-full @min-[500px]:-mt-12"
+                  className="w-[180px] max-w-full min-[500px]:-mt-8"
                 />
               </div>
             </div>
@@ -163,7 +163,7 @@ export default function FeaturesOneTool() {
                   {MARKETING_ASSETS.platforms.map((icon, idx) => (
                     <div
                       key={idx}
-                      className="flex h-9 w-9 items-center justify-center rounded-lg bg-white p-2 shadow-2xs transition-transform hover:scale-105"
+                      className="flex h-9 w-9 items-center justify-center rounded-lg bg-white p-2 shadow-sm transition-transform hover:scale-105"
                     >
                       <img src={icon} alt="" className="h-5 w-5 object-contain" />
                     </div>
@@ -235,11 +235,7 @@ export default function FeaturesOneTool() {
           {/* Card 5: Understand */}
           <MarketingCard className="p-[22px_0px_32px] xl:col-span-1 xl:min-h-[363px]">
             <div className="relative h-[191px] w-full overflow-hidden">
-              <img
-                src={MARKETING_ASSETS.graphFeature}
-                alt=""
-                className="pointer-events-none absolute left-0 top-0 h-auto w-[486px] max-w-none"
-              />
+
               <div className="absolute bottom-0 left-0 right-0 flex h-[127px] items-end justify-between px-4">
                 {bars.map((h, idx) => (
                   <div

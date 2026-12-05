@@ -9,17 +9,20 @@ export default function Footer() {
   return (
     <footer className="relative w-full bg-cosmic-deep text-stage-muted py-16 px-4 sm:px-6 lg:px-8 border-t border-white/5 flex flex-col items-center text-center">
       <div className="max-w-4xl mx-auto flex flex-col items-center">
-        {/* Brand Icon Spinner */}
+        {/* Complete brand lockup */}
         <div className="relative p-[1.5px] rounded-xl overflow-hidden mb-8">
           <span className="absolute inset-[-100%] border-gradient" />
-          <div className="relative z-10 w-11 h-11 bg-cosmic-card rounded-xl flex items-center justify-center">
-            <Image
-              src={MARKETING_ASSETS.logo}
-              alt="Busmora"
-              width={44}
-              height={44}
-              className="h-11 w-11 rounded-xl object-cover"
-            />
+          <div className="relative z-10 bg-cosmic-card rounded-xl flex items-center justify-center px-4 py-2">
+            <Link href={ROUTES.MARKETING.HOME} className="flex items-center gap-2 group">
+              <Image
+                src={MARKETING_ASSETS.logo}
+                alt="Busmora"
+                width={44}
+                height={44}
+                className="h-11 w-11 rounded-xl object-cover"
+                priority
+              />
+            </Link>
           </div>
         </div>
 
@@ -50,7 +53,7 @@ export default function Footer() {
         {/* Legal Text & Copyright */}
         <div className="space-y-1.5 text-xs text-stage-subtle">
           <p>{t("Footer.busmoraYourAIMarketingDirector")}</p>
-          <p>{t("Footer.arabicFirstYourBusinessAtTheCenter")}</p>
+          <p>{t("Footer.yourBusinessAtTheCenter")}</p>
           <p className="pt-2 text-stage-subtle/80">{t("Footer.2026BusmoraProductInDevelopment")}</p>
         </div>
       </div>

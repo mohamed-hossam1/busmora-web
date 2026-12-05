@@ -13,7 +13,7 @@ export function MarketingCard({
   return (
     <div
       className={cn(
-        "@container relative flex min-w-0 flex-col rounded-2xl border border-white",
+        "marketing-container relative flex min-w-0 flex-col rounded-2xl border border-white",
         theme === "light" && "marketing-light-card",
         theme === "trial" && "feature-overview-trial text-white",
         className

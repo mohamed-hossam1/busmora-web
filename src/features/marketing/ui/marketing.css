@@ -262,6 +262,50 @@
   background: radial-gradient(circle at 0% 100%, #261f50, #171926);
 }
 
+/* Keep the original wide composition; let the cards reflow on smaller desktops. */
+@media (1280px <= width < 1900px) {
+  .testimonial-masonry-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+    align-items: start;
+  }
+
+  .testimonial-masonry-layout > [data-testimonials-column],
+  .testimonial-masonry-layout article {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .testimonial-masonry-layout > [data-testimonials-column="center"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-top: 64px;
+  }
+
+  .testimonial-masonry-layout > [data-testimonials-column="center"] > article {
+    grid-column: span 1;
+  }
+
+  .testimonial-masonry-layout > [data-testimonials-column="center"] > article:last-child {
+    grid-column: span 2;
+  }
+}
+
+@media (1280px <= width < 1536px) {
+  .testimonial-masonry-layout {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .testimonial-masonry-layout > [data-testimonials-column="center"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .testimonial-masonry-layout > [data-testimonials-column="center"] > article:last-child {
+    grid-column: span 1;
+  }
+}
+
 .testimonial-card-bg {
   background: radial-gradient(circle at 10% 10%, rgba(66, 81, 107, 0.4), rgba(47, 58, 77, 0.4));
 }

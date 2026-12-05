@@ -136,12 +136,10 @@ export default function Navbar() {
             <LanguageSwitcher />
             <Link
               href={ROUTES.MARKETING.PROCESS}
-
               className="p-[15.9px] text-[15.9px] font-medium leading-[19.08px] text-stage-muted transition-colors hover:text-white"
             >{t("Navbar.login")}</Link>
             <Link
               href={ROUTES.MARKETING.DEMO}
-
               className="inline-flex h-[52px] w-[148px] items-center justify-center rounded-[47.7px] bg-cosmic-canvas text-[15.9px] font-normal text-white transition-colors duration-200 hover:bg-cosmic-active"
             >{t("Navbar.getStarted")}</Link>
           </div>
@@ -167,7 +165,7 @@ export default function Navbar() {
 
         {/* 4-dot Grid Icon */}
         <LanguageSwitcher />
-          <button
+        <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-cosmic-card p-2.5 text-white"
           aria-label={t("Navbar.toggleNavigationMenu")}
@@ -185,7 +183,7 @@ export default function Navbar() {
 
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <div id="mobile-navigation" role="dialog" aria-label={t("Navbar.mobileNavigation")} className="mobile-menu-enter fixed inset-0 z-30 flex h-dvh flex-col justify-between gap-6 overflow-y-auto overscroll-contain bg-cosmic-deep/95 px-6 pb-[max(2rem,env(safe-area-inset-bottom))] pt-20 backdrop-blur-2xl xl:hidden">
+        <div id="mobile-navigation" role="dialog" aria-modal="true" aria-label={t("Navbar.mobileNavigation")} className="mobile-menu-enter fixed inset-0 z-30 flex h-dvh flex-col justify-between gap-6 overflow-y-auto overscroll-contain bg-cosmic-deep px-6 pb-[max(2rem,env(safe-area-inset-bottom))] pt-20 backdrop-blur-2xl xl:hidden">
           <div className="flex flex-col gap-6 text-lg font-medium text-slate-200 pt-6">
             {navigationLinks.map(({ href, label }) => (
               <Link
@@ -200,16 +198,15 @@ export default function Navbar() {
           </div>
 
           <div className="flex flex-col gap-3 pt-6">
+            <div className="flex justify-center pb-1"><LanguageSwitcher /></div>
             <Link
               href={ROUTES.MARKETING.PROCESS}
-                onClick={() => setMobileMenuOpen(false)}
-
+              onClick={() => setMobileMenuOpen(false)}
               className="w-full text-center py-3 rounded-full text-sm font-medium text-cyan-electric bg-cosmic-card border border-white/10"
             >{t("Navbar.login")}</Link>
             <Link
               href={ROUTES.MARKETING.DEMO}
-                onClick={() => setMobileMenuOpen(false)}
-
+              onClick={() => setMobileMenuOpen(false)}
               className="w-full text-center py-3 rounded-full text-sm font-semibold text-white bg-primary hover:bg-purple-hover shadow-lg shadow-primary/30"
             >{t("Navbar.getStarted")}</Link>
           </div>

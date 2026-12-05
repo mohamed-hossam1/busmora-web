@@ -17,7 +17,7 @@ function ContextIconRow({ className }: { className: string }) {
   return (
     <div className={className}>
       {CONTEXT_ITEMS.map(({ name }) => (
-        <div key={name} className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white shadow-2xs">
+        <div key={name} className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white shadow-sm">
           <img src={MARKETING_ASSETS.contextIcon} alt="" className="h-4 w-4 object-contain" />
         </div>
       ))}
@@ -76,21 +76,21 @@ export default function FeaturesInfiniteReach() {
           {/* Card 1: Small Steps */}
           <MarketingCard className="flex min-h-[478px] flex-col justify-between p-5 sm:p-8 transition-shadow hover:shadow-md lg:p-12">
             <div className="mb-8 space-y-3 rounded-xl border border-white bg-white/40 p-3 sm:p-6">
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white p-3 shadow-2xs">
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white p-3 shadow-sm">
                 <span className="text-xs font-medium text-slate-800">{t("FeaturesInfiniteReach.clarifyTheOffer")}</span>
                 <span className="inline-flex items-center gap-1 rounded bg-rose-50 px-2 py-0.5 text-[11px] font-semibold text-rose-600">
                   {t("FeaturesInfiniteReach.toReview")}
                   <ArrowDownRight className="h-3 w-3 text-rose-500" />
                 </span>
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white p-3 shadow-2xs">
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white p-3 shadow-sm">
                 <span className="text-xs font-medium text-slate-800">{t("FeaturesInfiniteReach.prepareAResponseGuide")}</span>
                 <span className="inline-flex items-center gap-1 rounded bg-rose-50 px-2 py-0.5 text-[11px] font-semibold text-rose-600">
                   {t("FeaturesInfiniteReach.toReview")}
                   <ArrowDownRight className="h-3 w-3 text-rose-500" />
                 </span>
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-primary/30 shadow-2xs">
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-primary/30 shadow-sm">
                 <span className="px-3 py-3 text-xs font-medium text-slate-800">{t("FeaturesInfiniteReach.draftAUsefulPost")}</span>
                 <span className="inline-flex items-center gap-1 pe-3 text-[11px] font-medium text-primary">
                   <RefreshCw className="h-3 w-3 animate-spin text-primary" />

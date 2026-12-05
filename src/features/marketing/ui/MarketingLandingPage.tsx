@@ -1,3 +1,4 @@
+"use client";
 
 import "./marketing.css";
 import "./responsive-scenes.css";

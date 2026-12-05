@@ -1,4 +1,5 @@
-"use client";
+'use client'
+
 
 import { useTranslations } from "next-intl";
 import { useRef } from "react";
@@ -172,8 +173,8 @@ export default function Hero() {
           ref={copy}
           className="marketing-hero-copy relative z-10 mx-auto flex max-w-[1420px] flex-col items-center px-5 pt-[25.2vh] text-center"
         >
-          <h1 className="max-w-full text-balance text-[clamp(2.25rem,1rem+4.8vw,7.75rem)] font-normal leading-[1.12] tracking-[-0.045em] text-white xl:leading-[1]">{t("Hero.marketingDirection")}<br />{t("Hero.builtAroundYou")}</h1>
-          <p className="mt-[18px] max-w-[65ch] text-pretty text-[clamp(1rem,.9rem+.35vw,1.35rem)] font-normal leading-[1.5] text-white/95">{t("Hero.yourAIMarketingDirectorUnderstandYourPrioritiesPrepareThe")}</p>
+          <h1 className="max-w-full [text-wrap:balance] text-[clamp(2.25rem,1rem+4.8vw,7.75rem)] font-normal leading-[1.12] tracking-[-0.045em] text-white xl:leading-[1]">{t("Hero.marketingDirection")}<br />{t("Hero.builtAroundYou")}</h1>
+          <p className="mt-[18px] max-w-[65ch] [text-wrap:pretty] text-[clamp(1rem,.9rem+.35vw,1.35rem)] font-normal leading-[1.5] text-white/95">{t("Hero.yourAIMarketingDirectorUnderstandYourPrioritiesPrepareThe")}</p>
           <MarketingCta
             href={ROUTES.MARKETING.DEMO}
             size="lg"
@@ -200,12 +201,11 @@ export default function Hero() {
           <div ref={dashboard} className="origin-top will-change-transform">
             <div className="rounded-[24px] border border-slate-structure/75 bg-cosmic-card p-[11px] shadow-[0_34px_105px_rgba(0,0,0,.7),0_0_46px_rgba(100,55,252,.1)] sm:rounded-[29px] sm:p-[13px]">
               <div className="overflow-hidden rounded-[17px] sm:rounded-[20px]">
-                {/* Temporary preview supplied by the owner, pending the Busmora screen. */}
                 <img
-                  src={MARKETING_ASSETS.heroDashboardPlaceholder}
+                  src={MARKETING_ASSETS.heroDashboard}
                   alt={t("Hero.dashboardPreview")}
-                  width={3552}
-                  height={2244}
+                  width={1440}
+                  height={960}
                   loading="eager"
                   fetchPriority="high"
                   decoding="async"
