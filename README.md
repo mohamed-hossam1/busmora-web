@@ -33,10 +33,13 @@ Scroll reveals enhance server content only after hydration, so content stays vis
 bun run lint
 bun run typecheck
 bun run build
+bun x --no-install playwright install --no-shell chromium
+bun run test
 ```
 
-There is currently no automated test runner configured. Check affected interactions
-and layouts in Arabic/English at narrow and wide viewports.
+Playwright serves the production build on port 3100 and checks the six workspace
+destinations in Arabic and English, locale persistence, and keyboard navigation.
+Check affected layouts by hand in both languages at narrow and wide viewports.
 
 ## Deployment
 
