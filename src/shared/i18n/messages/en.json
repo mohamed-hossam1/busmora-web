@@ -1,4 +1,16 @@
 {
+  "Workspace": {
+    "navigation": "Workspace navigation",
+    "skipToContent": "Skip to content",
+    "destinations": {
+      "employee": { "title": "Marketing Director", "empty": "No conversations yet." },
+      "roadmap": { "title": "Roadmap", "empty": "No roadmap yet." },
+      "brain": { "title": "Business Brain", "empty": "No business knowledge saved yet." },
+      "deliverables": { "title": "Deliverables", "empty": "No documents or reports yet." },
+      "scheduling": { "title": "Scheduling", "empty": "No posts yet." },
+      "settings": { "title": "Settings", "empty": "Workspace settings aren’t available yet." }
+    }
+  },
   "Metadata": {
     "title": "Busmora | Your AI Marketing Director",
     "description": "Busmora is an Arabic-first AI Marketing Director: business context, practical priorities, useful drafts and owner-approved publishing. Product in development."
