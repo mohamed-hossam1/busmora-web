@@ -11,6 +11,15 @@ bun run dev
 Open [localhost:3000](http://localhost:3000). Unprefixed visits redirect deterministically
 to Arabic (`/ar`); English is available at `/en`. Both public pages are prerendered.
 
+For the API-connected shell and all three code repositories, follow the
+[T05 local development guide](../busmora-docs/Vault/02%20-%20Tasks/P1/E01/T05-Published%20API%20contract%20with%20typed%20frontend%20access/Local%20Development.md).
+Set `NEXT_PUBLIC_API_BASE_URL` to the browser-reachable API origin before starting
+the API-connected shell or building it. For local development, put
+`NEXT_PUBLIC_API_BASE_URL=http://127.0.0.1:3000` in ignored `.env.local`;
+there is no implicit localhost fallback. Next.js fixes this public value into the
+browser bundle at build time, so a deployed build needs its real API origin.
+The API must allow the web origin through `FRONTEND_ORIGIN`.
+
 Read the canonical [project rules](../busmora-docs/AGENTS.md) before making changes.
 
 ## Structure
@@ -32,6 +41,7 @@ Scroll reveals enhance server content only after hydration, so content stays vis
 ```bash
 bun run lint
 bun run typecheck
+bun run test:config
 bun run build
 bun x --no-install playwright install --no-shell chromium
 bun run test

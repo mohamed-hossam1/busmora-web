@@ -2,6 +2,11 @@
   "Workspace": {
     "navigation": "Workspace navigation",
     "skipToContent": "Skip to content",
+    "serviceStatus": {
+      "loading": "Checking service",
+      "ready": "Service ready",
+      "unavailable": "Service unavailable"
+    },
     "destinations": {
       "employee": { "title": "Marketing Director", "empty": "No conversations yet." },
       "roadmap": { "title": "Roadmap", "empty": "No roadmap yet." },

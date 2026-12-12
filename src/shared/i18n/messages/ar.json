@@ -2,6 +2,11 @@
   "Workspace": {
     "navigation": "التنقّل في مساحة العمل",
     "skipToContent": "تخطّي التنقّل إلى المحتوى",
+    "serviceStatus": {
+      "loading": "جارٍ التحقق من الخدمة",
+      "ready": "الخدمة جاهزة",
+      "unavailable": "الخدمة غير متاحة"
+    },
     "destinations": {
       "employee": { "title": "مدير التسويق", "empty": "لا توجد محادثات بعد." },
       "roadmap": { "title": "خريطة الطريق", "empty": "لا توجد خريطة طريق بعد." },
