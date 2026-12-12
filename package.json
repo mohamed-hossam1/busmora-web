@@ -8,15 +8,21 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "playwright test"
+    "test": "playwright test",
+    "test:config": "bun test src/shared/config/api.test.mjs",
+    "test:api": "bun test src/shared/api/client.test.mjs",
+    "api:generate": "openapi-typescript contracts/api/openapi.json -o src/shared/api/generated/schema.d.ts",
+    "api:check": "openapi-typescript contracts/api/openapi.json -o src/shared/api/generated/schema.d.ts --check"
   },
   "dependencies": {
+    "@tanstack/react-query": "5.108.7",
     "class-variance-authority": "0.7.1",
     "cn": "^0.5.2",
     "lenis": "^1.3.27",
     "lucide-react": "^1.73.0",
     "next": "16.4.6",
     "next-intl": "^4.15.1",
+    "openapi-fetch": "0.17.0",
     "radix-ui": "^1.8.4",
     "react": "19.3.0",
     "react-dom": "19.3.0"
@@ -30,6 +36,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "openapi-typescript": "7.13.0",
     "shadcn": "^4.23.0",
     "tailwindcss": "4.3.3",
     "typescript": "^5"

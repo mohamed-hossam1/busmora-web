@@ -12,12 +12,18 @@ jobs:
   verify:
     name: Verify frontend
     runs-on: ubuntu-latest
+    env:
+      # Explicit local API origin for this non-deploying CI build and mocked browser tests.
+      NEXT_PUBLIC_API_BASE_URL: http://127.0.0.1:3000
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.3.14
       - run: bun install --frozen-lockfile
+      - run: bun run api:check
+      - run: bun run test:config
+      - run: bun run test:api
       - run: bun run lint
       - run: bun run typecheck
       - run: bun run build

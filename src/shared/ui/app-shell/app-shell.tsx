@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 import LanguageSwitcher from "@/shared/i18n/LanguageSwitcher";
+import { ServiceStatus } from "@/shared/api/service-status";
 import { WorkspaceNav } from "./workspace-nav";
 
 export async function AppShell({ children }: { children: React.ReactNode }) {
@@ -19,7 +20,10 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
           <Image src="/brand/busmora-logo.svg" alt="" width={28} height={28} />
           <span dir="ltr" className="font-semibold">BusMora</span>
         </div>
-        <LanguageSwitcher className="min-h-11 min-w-11" />
+        <div className="flex items-center gap-3">
+          <ServiceStatus />
+          <LanguageSwitcher className="min-h-11 min-w-11" />
+        </div>
       </header>
       <div className="grid min-h-[calc(100dvh-4rem)] md:grid-cols-[11rem_minmax(0,1fr)] lg:grid-cols-[14rem_minmax(0,1fr)]">
         <WorkspaceNav />
